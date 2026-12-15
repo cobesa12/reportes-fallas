@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe F-{{ '%04d'|format(f.id) }}</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1c1917}h1{border-bottom:4px solid #ea580c;padding-bottom:8px}h2{color:#ea580c;margin:22px 0 6px;font-size:17px}table{width:100%;border-collapse:collapse}td{border:1px solid #e7e5e4;padding:8px 10px;vertical-align:top}td:first-child{width:38%;background:#fafaf9;font-weight:600}img{max-width:100%;margin-top:12px;border-radius:8px}button{background:#ea580c;color:#fff;border:0;padding:12px 18px;border-radius:8px;font-size:16px;margin-bottom:16px}@media print{button{display:none}}</style></head><body>
+<button onclick="print()">Guardar como PDF / Imprimir</button>
+<h1>Informe de falla F-{{ '%04d'|format(f.id) }}</h1>
+<table><tr><td>Estado</td><td>{{ {'abierta':'Abierta','en_proceso':'En proceso','resuelta':'Resuelta'}[f.estado] }}</td></tr>
+<tr><td>Equipo / área</td><td>{{ f.equipo or '—' }}</td></tr></table>
+<h2>Reporte 1 — Llamada técnica</h2>
+<table><tr><td>Hora de llamada</td><td>{{ (f.hora_llamada or '—')|replace('T',' ') }}</td></tr>
+<tr><td>Reporte de la falla</td><td>{{ f.reporte }}</td></tr>
+<tr><td>Tiempo estimado de resolución</td><td>{{ f.tiempo_estimado or '—' }}</td></tr></table>
+<h2>Reporte 2 — Cierre técnico</h2>
+<table><tr><td>Duración de la parada</td><td>{{ (f.duracion_parada ~ ' h') if f.duracion_parada is not none else '—' }}</td></tr>
+<tr><td>Descripción técnica</td><td>{{ f.descripcion_tecnica or '—' }}</td></tr>
+<tr><td>Técnico</td><td>{{ f.tecnico or '—' }}</td></tr>
+<tr><td>Cerrada</td><td>{{ (f.cerrado or '—')|replace('T',' ') }}</td></tr></table>
+{% if f.foto %}<img src="/fotos/{{ f.foto }}" alt="Fotografía">{% endif %}
+{% if auto %}<script>addEventListener('load',()=>setTimeout(print,500))</script>{% endif %}
+</body></html>

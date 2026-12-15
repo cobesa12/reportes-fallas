@@ -1,0 +1,48 @@
+REPORTE DE FALLAS - Flask + SQLite (app instalable en Android)
+
+1) Instalar Python 3.10+ y en esta carpeta:   pip install -r requirements.txt
+2) Contraseña de técnicos (Windows):          set TECNICO_PASSWORD=tuclave
+   (Linux/Mac: export TECNICO_PASSWORD=tuclave)   Por defecto: tecnico123
+   También cambia SECRET_KEY por un texto largo y aleatorio.
+3) Arrancar:                                  python app.py
+4) Abrir en la PC: http://localhost:8000
+   Desde el celular (misma red): http://IP-DE-LA-PC:8000
+5) Instalar en Android: Chrome > menú ⋮ > "Instalar app" / "Agregar a pantalla principal".
+   OJO: para que Chrome la instale como app necesita HTTPS (o localhost).
+   Al subirla a la nube (Render, Railway, PythonAnywhere, etc.) ya tendrás HTTPS.
+Los reportes quedan en reportes.db y las fotos en la carpeta uploads/.
+
+AVISOS POR WHATSAPP (CallMeBot, opcional)
+  1) La persona que recibe los avisos sigue los pasos de callmebot.com para obtener su clave (API key).
+  2) Antes de arrancar:  set WHATSAPP_PHONE=+506XXXXXXXX   y   set WHATSAPP_APIKEY=tuclave
+  Si no se definen, la app funciona igual, sin avisos.
+  VARIAS PERSONAS (cada una con su propia clave de CallMeBot), sin espacios:
+     set WHATSAPP_DESTINOS=+506111:clave1,+506222:clave2,+506333:clave3
+
+ARRANQUE AUTOMATICO EN WINDOWS
+  1) Edita iniciar.bat (Bloc de notas): pon tu contrasena y, si quieres, los avisos de WhatsApp.
+  2) Haz doble clic UNA VEZ en instalar_inicio_automatico.bat.
+  3) Para arrancarla sin reiniciar: doble clic en iniciar_oculto.vbs.
+  Para detenerla: detener.bat.  Para quitar el inicio automatico: desinstalar_inicio_automatico.bat
+  Arranca al iniciar sesion en Windows; la PC debe estar encendida y sin suspenderse.
+
+NOTIFICACIONES INTERNAS Y REENVIO
+  - La aplicación crea un aviso interno al registrar el Reporte 1.
+  - Al cambiar un reporte a estado "resuelta", crea el aviso del Reporte 2.
+  - El técnico puede abrir la pestaña "Avisos" y revisar el estado del intento de WhatsApp.
+  - En la tarjeta de cada falla aparecen botones para reenviar la llamada y, si está cerrada, el cierre.
+  - Los avisos internos quedan en una tabla nueva llamada "notificaciones" dentro de reportes.db. La tabla fallas y sus registros no se reemplazan.
+
+WHATSAPP
+  - La integración existente usa CallMeBot y necesita que cada destinatario configure su propio acceso/API key según las instrucciones vigentes del proveedor.
+  - Configura WHATSAPP_DESTINOS en iniciar.bat con formato telefono:clave,telefono:clave.
+  - Ejemplo ilustrativo (NO usar estos datos): set WHATSAPP_DESTINOS=+506XXXXXXXX:CLAVE_DEL_DESTINATARIO
+  - CallMeBot personal no debe asumirse compatible con grupos. Para enviar al grupo se requiere una integración/proveedor que admita grupos o la API oficial de WhatsApp Business con una arquitectura compatible.
+  - Si no hay destinos configurados, la aplicación seguirá funcionando y el aviso interno se guardará; WhatsApp aparecerá como "No configurado".
+
+NOTIFICACIONES PUSH (celular)
+  1) Doble clic en instalar_push.bat (instala dependencias y crea las claves VAPID; solo hace falta una vez).
+  2) Arranca con iniciar.bat: debe decir "Web Push: ACTIVO".
+  3) En el celular, abre la app por su direccion HTTPS, entra como tecnico > Perfil > "Activar notificaciones del celular".
+  4) Toca "Enviar notificacion de prueba". Si llega, ya funciona con los reportes.
+  No borres vapid_private.pem ni vapid_public.txt: si se regeneran, cada celular debe volver a activar las notificaciones.
